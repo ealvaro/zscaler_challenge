@@ -1,17 +1,105 @@
 #!/usr/bin/env ruby
 
 require_relative 'lib/process_activity'
+require_relative 'lib/file_activity'
 
 def show_usage
-  puts "EDR Activity Generator - Process Launcher"
-  puts "======================================"
-  puts "Usage: #{$PROGRAM_NAME} <executable> [arguments...]"
-  puts "\nExamples:"
-  puts "  #{$PROGRAM_NAME} /bin/echo 'Hello, World!'"
-  puts "  #{$PROGRAM_NAME} /bin/ls -la /tmp"
+  puts "EDR Activity Generator - CLI"
+  puts "============================"
+  puts "Usage: #{$PROGRAM_NAME} <command> [options]"
+  puts "\nCommands:"
+  puts "  process <executable> [args...]  - Launch a process and log activity"
+  puts "  file <action> <path> [content]  - Perform file operations and log activity"
+  puts "  demo                            - Run demonstration of all features"
+  puts "\nProcess Examples:"
+  puts "  #{$PROGRAM_NAME} process /bin/echo 'Hello, World!'"
+  puts "  #{$PROGRAM_NAME} process /bin/ls -la /tmp"
+  puts "\nFile Examples:"
+  puts "  #{$PROGRAM_NAME} file create /tmp/test.txt 'Hello, World!'"
+  puts "  #{$PROGRAM_NAME} file modify /tmp/test.txt 'Updated content'"
+  puts "  #{$PROGRAM_NAME} file delete /tmp/test.txt"
   puts "\nOptions:"
   puts "  --help    Show this help message"
   exit(1)
+end
+
+def run_process_activity(args)
+  executable = args[0]
+  arguments = args[1..-1] || []
+
+  puts "[+] Starting process: #{[executable, *arguments].join(' ')}"
+  process = ProcessActivity.new(executable, *arguments)
+  process_info = process.run
+  
+  puts "\n[✓] Process started successfully"
+  puts "    PID: #{process_info[:pid]}"
+  puts "    Command: #{process_info[:command_line]}"
+  puts "    Log file: logs/activity_log.json"
+end
+
+def run_file_activity(args)
+  action = args[0]
+  path = args[1]
+  content = args[2]
+
+  file_activity = FileActivity.new
+
+  case action
+  when 'create'
+    puts "[+] Creating file: #{path}"
+    file_activity.create_file(path, content || '')
+    puts "\n[✓] File created successfully"
+    puts "    Path: #{File.expand_path(path)}"
+    puts "    Size: #{File.size(path)} bytes"
+  when 'modify'
+    puts "[+] Modifying file: #{path}"
+    file_activity.modify_file(path, content || '')
+    puts "\n[✓] File modified successfully"
+    puts "    Path: #{File.expand_path(path)}"
+    puts "    New size: #{File.size(path)} bytes"
+  when 'delete'
+    puts "[+] Deleting file: #{path}"
+    file_activity.delete_file(path)
+    puts "\n[✓] File deleted successfully"
+    puts "    Path: #{File.expand_path(path)}"
+  else
+    puts "[!] Unknown file action: #{action}"
+    puts "    Valid actions: create, modify, delete"
+    exit(1)
+  end
+
+  puts "    Log file: logs/activity_log.json"
+end
+
+def run_demo
+  puts "EDR Activity Generator - Demo"
+  puts "============================="
+  puts "\n[1/5] Creating a test file..."
+  file_activity = FileActivity.new
+  test_file = '/tmp/edr_demo_test.txt'
+  file_activity.create_file(test_file, "Initial content\n")
+  puts "      Created: #{test_file}"
+
+  puts "\n[2/5] Modifying the test file..."
+  file_activity.modify_file(test_file, "Modified content\n")
+  puts "      Modified: #{test_file}"
+
+  puts "\n[3/5] Running a process (echo)..."
+  process = ProcessActivity.new('/bin/echo', 'Hello from EDR!')
+  process_info = process.run
+  puts "      Process PID: #{process_info[:pid]}"
+
+  puts "\n[4/5] Running another process (date)..."
+  process2 = ProcessActivity.new('/bin/date')
+  process_info2 = process2.run
+  puts "      Process PID: #{process_info2[:pid]}"
+
+  puts "\n[5/5] Deleting the test file..."
+  file_activity.delete_file(test_file)
+  puts "      Deleted: #{test_file}"
+
+  puts "\n[✓] Demo completed successfully!"
+  puts "    Check logs/activity_log.json for all logged events"
 end
 
 def main
@@ -19,18 +107,29 @@ def main
     show_usage
   end
 
-  executable = ARGV[0]
-  arguments = ARGV[1..-1] || []
+  command = ARGV[0]
+  args = ARGV[1..-1]
 
   begin
-    puts "[+] Starting process: #{[executable, *arguments].join(' ')}"
-    process = ProcessActivity.new(executable, *arguments)
-    process_info = process.run
-    
-    puts "\n[✓] Process started successfully"
-    puts "    PID: #{process_info[:pid]}"
-    puts "    Command: #{process_info[:command_line]}"
-    puts "    Log file: logs/activity_log.json"
+    case command
+    when 'process'
+      if args.empty?
+        puts "[!] Error: No executable specified"
+        show_usage
+      end
+      run_process_activity(args)
+    when 'file'
+      if args.length < 2
+        puts "[!] Error: File action requires at least 2 arguments (action and path)"
+        show_usage
+      end
+      run_file_activity(args)
+    when 'demo'
+      run_demo
+    else
+      puts "[!] Unknown command: #{command}"
+      show_usage
+    end
   rescue => e
     puts "\n[!] Error: #{e.message}"
     puts "\n#{e.backtrace.join("\n")}" if ENV['DEBUG']

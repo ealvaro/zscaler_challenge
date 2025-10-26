@@ -1,22 +1,22 @@
 [
   {
     "type": "process_start",
-    "timestamp": "2025-10-26T18:47:41Z",
+    "timestamp": "2025-10-26T19:13:29Z",
     "username": "alvaroescobar",
     "hostname": "Alvaros-MacBook-Pro.local",
     "process_name": "/Users/alvaroescobar/.rvm/gems/ruby-3.3.0/bin/rspec",
-    "process_id": 86577,
+    "process_id": 89721,
     "details": {
       "message": "EDR Activity Generator started"
     }
   },
   {
     "type": "file_event",
-    "timestamp": "2025-10-26T18:47:41Z",
+    "timestamp": "2025-10-26T19:13:29Z",
     "username": "alvaroescobar",
     "hostname": "Alvaros-MacBook-Pro.local",
     "process_name": "/Users/alvaroescobar/.rvm/gems/ruby-3.3.0/bin/rspec",
-    "process_id": 86577,
+    "process_id": 89721,
     "details": {
       "action": "read",
       "path": "/tmp/test.txt"
@@ -24,11 +24,11 @@
   },
   {
     "type": "network_event",
-    "timestamp": "2025-10-26T18:47:41Z",
+    "timestamp": "2025-10-26T19:13:29Z",
     "username": "alvaroescobar",
     "hostname": "Alvaros-MacBook-Pro.local",
     "process_name": "/Users/alvaroescobar/.rvm/gems/ruby-3.3.0/bin/rspec",
-    "process_id": 86577,
+    "process_id": 89721,
     "details": {
       "action": "connect",
       "host": "example.com",

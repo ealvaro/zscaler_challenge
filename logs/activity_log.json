@@ -1,206 +1,39 @@
 [
   {
     "type": "file_event",
-    "timestamp": "2025-10-26T19:17:46Z",
+    "timestamp": "2025-10-27T00:25:16Z",
     "username": "root",
     "hostname": "Alvaros-MacBook-Pro.local",
     "process_name": "/Users/alvaroescobar/.rvm/gems/ruby-3.3.0/bin/rspec",
-    "process_id": 91731,
+    "process_id": 10700,
     "details": {
       "activity": "create",
-      "full_path": "/var/folders/69/zyxqs0rn0vs7vggvmqvgsm9r0000gn/T/d20251026-91731-el1kkb/test_file.txt",
+      "full_path": "/var/folders/69/zyxqs0rn0vs7vggvmqvgsm9r0000gn/T/d20251026-10700-segl03/test_file.txt",
       "username": "root",
       "process_name": "rspec",
-      "process_id": 91731,
-      "command_line": "/Users/alvaroescobar/.rvm/gems/ruby-3.3.0/bin/rspec ",
-      "timestamp": "2025-10-26T19:17:46Z",
-      "content_size": 4
-    }
-  },
-  {
-    "type": "file_event",
-    "timestamp": "2025-10-26T19:19:42Z",
-    "username": "alvaroescobar",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 92088,
-    "details": {
-      "activity": "create",
-      "full_path": "/tmp/edr_demo_test.txt",
-      "username": "alvaroescobar",
-      "process_name": "main.rb",
-      "process_id": 92088,
-      "command_line": "./main.rb demo",
-      "timestamp": "2025-10-26T19:19:42Z",
-      "content_size": 16
-    }
-  },
-  {
-    "type": "file_event",
-    "timestamp": "2025-10-26T19:19:42Z",
-    "username": "alvaroescobar",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 92088,
-    "details": {
-      "activity": "modify",
-      "full_path": "/tmp/edr_demo_test.txt",
-      "username": "alvaroescobar",
-      "process_name": "main.rb",
-      "process_id": 92088,
-      "command_line": "./main.rb demo",
-      "timestamp": "2025-10-26T19:19:42Z",
-      "old_size": 16,
-      "new_size": 17
+      "process_id": 10700,
+      "command_line": "/Users/alvaroescobar/.rvm/gems/ruby-3.3.0/bin/rspec --format progress",
+      "timestamp": "2025-10-27T00:25:16Z",
+      "content_size": 13
     }
   },
   {
     "type": "process_start",
-    "timestamp": "2025-10-26T19:19:42Z",
-    "username": "alvaroescobar",
+    "timestamp": "2025-10-28T19:16:39Z",
+    "username": "root",
     "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 92088,
+    "process_name": "bin/edr_activity_generator",
+    "process_id": 68165,
     "details": {
       "executable": "/bin/echo",
       "arguments": [
-        "Hello from EDR!"
+        "Hello from EDR Activity Generator!"
       ],
       "process_info": {
-        "pid": 92089,
+        "pid": 68166,
         "process_name": "echo",
-        "command_line": "/bin/echo Hello from EDR!"
+        "command_line": "/bin/echo Hello from EDR Activity Generator!"
       }
-    }
-  },
-  {
-    "type": "process_start",
-    "timestamp": "2025-10-26T19:19:42Z",
-    "username": "alvaroescobar",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 92088,
-    "details": {
-      "executable": "/bin/date",
-      "arguments": [],
-      "process_info": {
-        "pid": 92090,
-        "process_name": "date",
-        "command_line": "/bin/date"
-      }
-    }
-  },
-  {
-    "type": "file_event",
-    "timestamp": "2025-10-26T19:24:32Z",
-    "username": "root",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 93094,
-    "details": {
-      "activity": "create",
-      "full_path": "/tmp/edr_demo_test.txt",
-      "username": "root",
-      "process_name": "main.rb",
-      "process_id": 93094,
-      "command_line": "./main.rb demo",
-      "timestamp": "2025-10-26T19:24:32Z",
-      "content_size": 16
-    }
-  },
-  {
-    "type": "file_event",
-    "timestamp": "2025-10-26T19:24:32Z",
-    "username": "root",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 93094,
-    "details": {
-      "activity": "modify",
-      "full_path": "/tmp/edr_demo_test.txt",
-      "username": "root",
-      "process_name": "main.rb",
-      "process_id": 93094,
-      "command_line": "./main.rb demo",
-      "timestamp": "2025-10-26T19:24:32Z",
-      "old_size": 16,
-      "new_size": 17
-    }
-  },
-  {
-    "type": "process_start",
-    "timestamp": "2025-10-26T19:24:32Z",
-    "username": "root",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 93094,
-    "details": {
-      "executable": "/bin/echo",
-      "arguments": [
-        "Hello from EDR!"
-      ],
-      "process_info": {
-        "pid": 93095,
-        "process_name": "echo",
-        "command_line": "/bin/echo Hello from EDR!"
-      }
-    }
-  },
-  {
-    "type": "process_start",
-    "timestamp": "2025-10-26T19:24:32Z",
-    "username": "root",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 93094,
-    "details": {
-      "executable": "/bin/date",
-      "arguments": [],
-      "process_info": {
-        "pid": 93096,
-        "process_name": "date",
-        "command_line": "/bin/date"
-      }
-    }
-  },
-  {
-    "type": "network_event",
-    "timestamp": "2025-10-26T19:24:32Z",
-    "username": "root",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 93094,
-    "details": {
-      "source_address": "127.0.0.1",
-      "source_port": 60995,
-      "destination_address": "127.0.0.1",
-      "destination_port": 9876,
-      "bytes_sent": 22,
-      "protocol": "TCP",
-      "username": "root",
-      "process_name": "main.rb",
-      "process_id": 93094,
-      "command_line": "./main.rb demo",
-      "timestamp": "2025-10-26T19:24:32Z",
-      "payload_preview": "Demo payload from EDR!"
-    }
-  },
-  {
-    "type": "file_event",
-    "timestamp": "2025-10-26T19:24:32Z",
-    "username": "root",
-    "hostname": "Alvaros-MacBook-Pro.local",
-    "process_name": "./main.rb",
-    "process_id": 93094,
-    "details": {
-      "activity": "delete",
-      "full_path": "/tmp/edr_demo_test.txt",
-      "username": "root",
-      "process_name": "main.rb",
-      "process_id": 93094,
-      "command_line": "./main.rb demo",
-      "timestamp": "2025-10-26T19:24:32Z",
-      "file_size": 17
     }
   }
 ]

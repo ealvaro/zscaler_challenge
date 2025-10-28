@@ -1,6 +1,36 @@
-# 🧠 Engineering Interview Homework Assignment (2025)
+# 🧠 EDR Activity Generator
 
 **Last Updated:** October 2025
+
+---
+
+## 📖 Overview
+
+The **EDR Activity Generator** is a Ruby-based testing framework designed to generate and log endpoint detection and response (EDR) activities. This tool simulates real-world system activities—such as process execution, file operations, and network connections—and maintains a detailed, machine-readable log of all actions for correlation with EDR agent telemetry.
+
+### **What This Tool Does**
+
+- **Generates Endpoint Activities**: Simulates process creation, file operations (create/modify/delete), and network connections
+- **Comprehensive Logging**: Maintains JSON logs with complete metadata (timestamps, usernames, PIDs, command lines, etc.)
+- **Multiple Interfaces**: Provides both CLI and interactive menu modes for flexibility
+- **Testing Framework**: Includes 61 comprehensive tests (unit + integration) ensuring reliability
+- **EDR Validation**: Helps validate that EDR agents correctly capture and report system activities
+
+### **Supported Operating Systems**
+
+✅ **macOS** (Primary)  
+✅ **Linux** (Fully compatible)  
+❌ Windows (Not supported in this implementation)
+
+### **Key Features**
+
+- 🚀 Process spawning with full command-line capture
+- 📁 File operations with detailed activity tracking
+- 🌐 TCP network connections with payload transmission
+- 📊 JSON-formatted activity logs with ISO 8601 timestamps
+- 🧪 Comprehensive test coverage (61 tests, 100% passing)
+- 🔄 Log rotation support for large-scale testing
+- 🛡️ Graceful error handling for edge cases
 
 ---
 
@@ -114,17 +144,51 @@ However, **all submitted code must be written by you**.
 
 ---
 
-## 🚀 Usage Examples
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Ruby 3.3.0** or higher
+- **Bundler** gem installed
+- **macOS** or **Linux** operating system
 
 ### Installation
 
-```bash
-# Install dependencies
-bundle install
+1. **Clone the repository** (or navigate to the project directory):
+   ```bash
+   cd zscaler_challenge
+   ```
 
-# Run all tests
-bundle exec rspec
+2. **Install dependencies**:
+   ```bash
+   bundle install
+   ```
+
+3. **Verify installation** by running the test suite:
+   ```bash
+   bundle exec rspec
+   ```
+   You should see: `61 examples, 0 failures`
+
+4. **Make CLI executable** (optional):
+   ```bash
+   chmod +x bin/edr_activity_generator
+   chmod +x main.rb
+   ```
+
+### Quick Demo
+
+Run a complete demonstration of all features:
+
+```bash
+# Using the dedicated CLI
+bundle exec bin/edr_activity_generator --demo-process
+
+# Or using main.rb
+./main.rb demo
 ```
+
+This will generate sample activities and create a log file at `logs/activity_log.json`.
 
 ### Using `main.rb` CLI
 
@@ -236,7 +300,7 @@ All activities are logged to `logs/activity_log.json` in JSON format with comple
 ### Running Tests
 
 ```bash
-# Run all tests
+# Run all tests (unit + integration)
 bundle exec rspec
 
 # Run specific test files
@@ -245,9 +309,127 @@ bundle exec rspec spec/file_activity_spec.rb
 bundle exec rspec spec/network_activity_spec.rb
 bundle exec rspec spec/edr_activity_generator_cli_spec.rb
 
+# Run integration tests only
+bundle exec rspec spec/integration/
+
 # Run with verbose output
 bundle exec rspec --format documentation
 ```
+
+---
+
+## 📚 Example Commands
+
+### Basic Usage
+
+```bash
+# Run interactive menu
+bundle exec bin/edr_activity_generator --interactive
+
+# Show help
+bundle exec bin/edr_activity_generator --help
+```
+
+### Process Activities
+
+```bash
+# Start a simple process
+bundle exec bin/edr_activity_generator --demo-process
+
+# Using main.rb for custom processes
+./main.rb process /bin/ls -la /tmp
+./main.rb process /bin/ps aux
+./main.rb process /usr/bin/whoami
+```
+
+### File Activities
+
+```bash
+# Create a file
+bundle exec bin/edr_activity_generator --create-file /tmp/test.txt
+
+# Modify a file
+bundle exec bin/edr_activity_generator --modify-file /tmp/test.txt
+
+# Delete a file
+bundle exec bin/edr_activity_generator --delete-file /tmp/test.txt
+
+# Using main.rb with custom content
+./main.rb file create /tmp/myfile.txt 'Custom content here'
+./main.rb file modify /tmp/myfile.txt 'Updated content'
+./main.rb file delete /tmp/myfile.txt
+```
+
+### Network Activities
+
+```bash
+# Connect to a local service
+bundle exec bin/edr_activity_generator --network 127.0.0.1 8080
+
+# Using main.rb with custom payload
+./main.rb network localhost 9999 'Test payload data'
+./main.rb network 127.0.0.1 8080 'GET / HTTP/1.1'
+```
+
+### View Activity Summary
+
+```bash
+# Display summary of all logged activities
+bundle exec bin/edr_activity_generator --summary
+```
+
+### Viewing Logs
+
+```bash
+# View the activity log
+cat logs/activity_log.json
+
+# Pretty print JSON log
+cat logs/activity_log.json | python -m json.tool
+
+# Count events by type
+cat logs/activity_log.json | grep -o '"type":"[^"]*"' | sort | uniq -c
+```
+
+---
+
+## 🏗️ Architecture
+
+### Project Structure
+
+```
+zscaler_challenge/
+├── bin/
+│   └── edr_activity_generator    # Main CLI executable
+├── lib/
+│   ├── activity_logger.rb        # JSON logging functionality
+│   ├── edr_activity_generator.rb # Core generator & CLI classes
+│   ├── file_activity.rb          # File operations
+│   ├── network_activity.rb       # Network connections
+│   └── process_activity.rb       # Process spawning
+├── spec/
+│   ├── integration/              # End-to-end tests
+│   │   └── edr_activity_generator_spec.rb
+│   ├── edr_activity_generator_spec.rb
+│   ├── file_activity_spec.rb
+│   ├── network_activity_spec.rb
+│   ├── process_activity_spec.rb
+│   └── spec_helper.rb
+├── logs/
+│   └── activity_log.json         # Generated activity logs
+├── main.rb                       # Alternative CLI interface
+├── Gemfile                       # Ruby dependencies
+├── Rakefile                      # Rake tasks
+└── README.md                     # This file
+```
+
+### Core Components
+
+- **ActivityLogger**: Handles structured JSON logging with timestamps, usernames, and system metadata
+- **ProcessActivity**: Spawns processes and captures execution details
+- **FileActivity**: Performs file operations (create, modify, delete) with logging
+- **NetworkActivity**: Establishes TCP connections and transmits data
+- **CLI**: Command-line interface with interactive and flag-based modes
 
 ---
 
